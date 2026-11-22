@@ -43,15 +43,26 @@ export function createSpeech(onStatus = () => {}) {
     if (source) { source.onended = null; source.stop(); source.disconnect(); source = null; }
     window.speechSynthesis?.cancel();
   }
-  function fallback(text, done, token) {
+  async function fallback(text, done, token) {
     if (!window.speechSynthesis) { done?.(); return; }
+    const synthesis = window.speechSynthesis;
+    let voice = synthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('sv'));
+    if (!voice) {
+      await new Promise(resolve => {
+        const finish = () => { clearTimeout(timer); synthesis.removeEventListener('voiceschanged', finish); resolve(); };
+        const timer = setTimeout(finish, 1200);
+        synthesis.addEventListener('voiceschanged', finish, {once: true});
+      });
+      if (token !== revision) return;
+      voice = synthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('sv'));
+    }
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'sv-SE';
-    const voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('sv'));
     if (voice) utterance.voice = voice;
+    else onStatus('Ingen svensk reservröst hittades – systemets standardröst används.');
     let finished = false;
     utterance.onend = utterance.onerror = () => { if (!finished && token === revision) { finished = true; done?.(); } };
-    speechSynthesis.speak(utterance);
+    synthesis.speak(utterance);
   }
   async function speak(text, done) {
     cancel();
