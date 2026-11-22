@@ -96,14 +96,14 @@ const lines={start:'Nu kör vi! Staden behöver oss!',fangad:'Snyggt jobbat! En 
 let audioContext=null,playerName='',playerNameCueCount=0,voiceTimer=0,hintTimer=18,swingSoundTimer=0,lastLandingVoice=0,voiceToken=0,subtitleTimer=null;
 const subtitle=document.getElementById('subtitle');
 const webShotAudio=new Audio('./ljud/spider_web.mp3');webShotAudio.preload='auto';
-function playWebShot(){const audio=webShotAudio.cloneNode();audio.volume=.8;audio.play().catch(e=>console.warn('Nätljud kunde inte spelas',e))}
+function playWebShot(){const audio=webShotAudio.cloneNode();audio.volume=.3;audio.play().catch(e=>console.warn('Nätljud kunde inte spelas',e))}
 function sound(kind){try{
  audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
  if(audioContext.state==='suspended')audioContext.resume();
  const ctx=audioContext,now=ctx.currentTime;
  function tone(from,to,duration,volume,type='sine',delay=0){const t=now+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01)}
  function noise(duration,frequency,volume){const count=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,count,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<count;i++)data[i]=Math.random()*2-1;const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(frequency,now);filter.frequency.exponentialRampToValueAtTime(Math.max(180,frequency*.45),now+duration);filter.Q.value=.7;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start(now);source.stop(now+duration)}
- switch(kind){case 'shot':playWebShot();break;case 'swing':noise(.28,1100,.035);break;case 'hit':noise(.12,650,.08);tone(145,65,.18,.07);break;case 'land':noise(.12,380,.055);tone(95,55,.18,.06);break;case 'jump':noise(.13,750,.025);tone(150,220,.14,.018,'triangle');break;case 'point':tone(340,340,.18,.025,'triangle');tone(510,510,.25,.022,'sine',.10);break;case 'fanfare':tone(220,220,.38,.026,'triangle');tone(330,330,.4,.022,'triangle',.1);tone(440,440,.48,.02,'sine',.2);break}
+ switch(kind){case 'shot':if(Math.random()<.3){noise(.10,3200,.13);tone(1150,320,.09,.045,'triangle');tone(600,220,.08,.025,'sine',.035)}else playWebShot();break;case 'swing':noise(.28,1100,.035);break;case 'hit':noise(.12,650,.08);tone(145,65,.18,.07);break;case 'land':noise(.12,380,.055);tone(95,55,.18,.06);break;case 'jump':noise(.13,750,.025);tone(150,220,.14,.018,'triangle');break;case 'point':tone(340,340,.18,.025,'triangle');tone(510,510,.25,.022,'sine',.10);break;case 'fanfare':tone(220,220,.38,.026,'triangle');tone(330,330,.4,.022,'triangle',.1);tone(440,440,.48,.02,'sine',.2);break}
  }catch(e){console.warn('Ljud saknas',e)}}
 const speech=createSpeech(message=>document.getElementById('voiceStatus').textContent=message);
 speech.init();
