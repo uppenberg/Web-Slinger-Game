@@ -22,7 +22,7 @@ import { createSpeech } from './speech.js';
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { clone as cloneSkeleton } from './vendor/utils/SkeletonUtils.js';
-const GAME_VERSION='1.1.3';document.getElementById('gameVersionHud').textContent=document.getElementById('gameVersionMenu').textContent='Version '+GAME_VERSION;
+const GAME_VERSION='1.1.4';document.getElementById('gameVersionHud').textContent=document.getElementById('gameVersionMenu').textContent='Version '+GAME_VERSION;
 try {
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x66bde3); scene.fog=new THREE.Fog(0x66bde3,120,240);
 const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,400);
