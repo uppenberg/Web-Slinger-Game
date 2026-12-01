@@ -33,3 +33,8 @@ Doctor Octopus använder den tillagda modellen `models/doctor-octopus-1994-tas.g
 Lizard och Scorpion använder de tillagda 1994 TAS-modellerna med egna rörelse- och attackanimationer. Green Goblin använder sin nya modell, flyger mellan husen ungefär i höjd med de lägre husen; han kan fångas med nätskott. Modellerna tillhandahålls i projektet av användaren.
 
 Varje boss har egna repliker när den dyker upp och när den fångas. Shocker v?xlar mellan tv? viloklipp och spelar sin specialattack eller hela ultimate-sekvensen.
+
+
+## Utveckling
+
+Installera utvecklingsverktygen en gång med `npm install`. Formatera sedan projektfiler med `npm run format` och kontrollera JavaScript med `npm run lint`.
